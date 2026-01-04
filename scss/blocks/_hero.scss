@@ -1,0 +1,372 @@
+.hero {
+    display: flex;
+    flex-direction: column;
+
+    &__top-inner {
+        position: relative;
+        width: 100%;
+        height: 740px;
+        background-image: url("../images/backgrounds/background-image-1.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+
+        @media (min-resolution: $retina-dpi), (min-resolution: $retina-dppx) {
+            background-image: url("../images/backgrounds/background-image-1@2x.jpg");
+            width: 100%;
+            height: 740px;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @include vp-1023 {
+            height: 460px;
+            background-position: center;
+            background-image: url("../images/backgrounds/background-image-1-tablet.jpg");
+
+            @media (min-resolution: $retina-dpi),
+                (min-resolution: $retina-dppx) {
+                background-image: url("../images/backgrounds/background-image-1-tablet@2x.jpg");
+            }
+        }
+
+        @include vp-767 {
+            height: 300px;
+            background-image: url("../images/backgrounds/background-image-1-mobile.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+
+            @media (min-resolution: $retina-dpi),
+                (min-resolution: $retina-dppx) {
+                background-image: url("../images/backgrounds/background-image-1-mobile@2x.jpg");
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0) 0%,
+                rgba(0, 0, 0, 0) 69.07%,
+                #000000 100%
+            );
+            pointer-events: none;
+
+            @include vp-767 {
+                display: none;
+            }
+        }
+    }
+
+    &__center-inner {
+        padding: 120px 0;
+
+        @include vp-1023 {
+            padding: 80px 0;
+        }
+
+        @include vp-767 {
+            padding: 152px 0 60px 0;
+        }
+    }
+
+    &__bottom-inner {
+        width: 100%;
+        height: 740px;
+        background-image: url("../images/backgrounds/background-image-2.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+
+        @media (min-resolution: $retina-dpi), (min-resolution: $retina-dppx) {
+            background-image: url("../images/backgrounds/background-image-2@2x.jpg");
+            width: 100%;
+            height: 740px;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @include vp-1023 {
+            height: 460px;
+            background-image: url("../images/backgrounds/background-image-2-tablet.jpg");
+
+            @media (min-resolution: $retina-dpi),
+                (min-resolution: $retina-dppx) {
+                background-image: url("../images/backgrounds/background-image-2-tablet@2x.jpg");
+            }
+        }
+
+        @include vp-767 {
+            height: 300px;
+            background-image: url("../images/backgrounds/background-image-2-mobile.jpg");
+
+            @media (min-resolution: $retina-dpi),
+                (min-resolution: $retina-dppx) {
+                background-image: url("../images/backgrounds/background-image-2-mobile@2x.jpg");
+            }
+        }
+    }
+
+    &__title {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 800px;
+        margin: 0 0 30px 0;
+
+        font-weight: 400;
+        font-size: 60px;
+        line-height: 70px;
+        letter-spacing: -0.08em;
+        text-align: center;
+        text-transform: uppercase;
+
+        @include vp-1023 {
+            font-size: 40px;
+            line-height: 46px;
+            width: 520px;
+        }
+
+        @include vp-767 {
+            font-size: 28px;
+            line-height: 36px;
+            bottom: -91px;
+            width: 335px;
+            margin: 0;
+        }
+    }
+
+    &__list {
+        list-style: none;
+        display: flex;
+        margin: 0 0 120px 0;
+        padding: 0;
+
+        @include vp-1023 {
+            justify-content: center;
+            max-height: 350px;
+            padding: 0 100px;
+            margin: 0 0 82px 0;
+
+            @include vp-767 {
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                min-height: 580px;
+                margin: 0 0 60px 0;
+            }
+        }
+    }
+
+    &__item {
+        width: calc(100% / 3);
+        max-height: 600px;
+
+        @include vp-1023 {
+            width: 50%;
+            // height: 100%;
+
+            &--last-child {
+                display: none;
+            }
+        }
+
+        @include vp-767 {
+            height: 290px;
+            min-width: 220px;
+        }
+    }
+
+    &__item--transparent {
+        padding: 90px 38px 0 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        border: 1px $color-fallow solid;
+        border-bottom: none;
+
+        border-top-left-radius: 600px;
+        border-top-right-radius: 600px;
+
+        overflow: hidden;
+
+        @media (max-width: 1142px) {
+            padding: 90px 30px 0 30px;
+        }
+
+        @include vp-1023 {
+            padding: 39px 13px 0 13px;
+            max-height: 350px;
+        }
+
+        @include vp-767 {
+            padding: 25px 13px 0 13px;
+        }
+    }
+
+    &__subtitle {
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: $color-fallow;
+        margin: 0 0 10px 0;
+        text-align: center;
+
+        @media (max-width: 1170px) {
+            font-size: 16px;
+            line-height: 22px;
+        }
+
+        @include vp-1023 {
+            font-size: 14px;
+            line-height: 20px;
+            margin: 0 0 5px 0;
+        }
+
+        @include vp-767 {
+            font-size: 10px;
+            line-height: 14px;
+            margin: 0 0 10px 0;
+        }
+    }
+
+    &__heading {
+        font-weight: 400;
+        font-size: 44px;
+        line-height: 50px;
+        letter-spacing: -0.08em;
+        text-align: center;
+        text-transform: uppercase;
+        margin: 0 0 40px 0;
+
+        @media (max-width: 1240px) {
+            font-size: 40px;
+            line-height: 46px;
+        }
+
+        @media (max-width: 1095px) {
+            font-size: 36px;
+            line-height: 40px;
+            margin: 0 0 20px 0;
+        }
+
+        @include vp-1023 {
+            font-size: 28px;
+            line-height: 32px;
+        }
+
+        @include vp-767 {
+            font-size: 24px;
+            line-height: 28px;
+            margin: 0 0 15px 0;
+        }
+    }
+
+    &__logo {
+        display: block;
+        color: $color-fallow;
+        margin: 0 0 30px 0;
+
+        @include vp-1023 {
+            width: 70px;
+            height: 94px;
+            margin: 0 0 20px 0;
+        }
+
+        @include vp-767 {
+            width: 60px;
+            height: 80px;
+        }
+    }
+
+    &__pin {
+        color: $color-fallow;
+        margin: 0 0 15px 0;
+        height: 24px;
+        width: 24px;
+
+        @include vp-1023 {
+            height: 20px;
+            width: 20px;
+            margin: 0 0 10px 0;
+        }
+
+        @include vp-767 {
+            margin: 0 0 5px 0;
+        }
+    }
+
+    &__address-text {
+        font-size: 18px;
+        line-height: 26px;
+        margin: 0;
+        text-align: center;
+
+        @include vp-1023 {
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    &__description {
+        font-family: $ff-tenor;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 44px;
+        letter-spacing: -0.08em;
+        text-align: center;
+        text-transform: uppercase;
+        color: #c49a6c;
+        margin: 0;
+
+        @media (max-width: 1195px) {
+            font-size: 32px;
+            line-height: 40px;
+        }
+
+        @media (max-width: 1100px) {
+            font-size: 28px;
+            line-height: 34px;
+        }
+
+        @include vp-1023 {
+            font-size: 24px;
+            line-height: 30px;
+        }
+
+        @media (max-width: 830px) {
+            font-size: 20px;
+            line-height: 34px;
+        }
+
+        @media (max-width: 788px) {
+            font-size: 24px;
+            line-height: 30px;
+        }
+
+        @include vp-767 {
+            font-size: 24px;
+            line-height: 30px;
+        }
+
+        @media (max-width: 500px) {
+            font-size: 20px;
+            line-height: 24px;
+        }
+    }
+
+    &__description-span {
+        display: block;
+    }
+}
